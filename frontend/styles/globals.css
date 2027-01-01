@@ -64,13 +64,19 @@ body {
 @keyframes cloud-drift { 0%,100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
 .cloud-drift { animation: cloud-drift 6s ease-in-out infinite; }
 
+/* Login scene decoration (no data behind these) */
+@keyframes turbine-spin { to { transform: rotate(360deg); } }
+.turbine-spin { transform-box: fill-box; transform-origin: center; animation: turbine-spin 14s linear infinite; }
+@keyframes cloud-slide { 0%,100% { transform: translateX(-10px); } 50% { transform: translateX(10px); } }
+.cloud-slide { animation: cloud-slide 16s ease-in-out infinite; }
+
 /* Smooth value-driven changes (needle, liquid levels, mercury) */
 .tween { transition: all .9s cubic-bezier(.3,.7,.2,1); }
 
 @media (prefers-reduced-motion: reduce) {
   .lumi-float, .lumi-glow, .lumi-wing-l, .lumi-wing-r, .lumi-eye, .lumi-spark,
   .live-ping, .live-dot, .card-in, .card-fresh, .rain-drop, .particle, .smoke,
-  .bubble, .wind-line, .cloud-drift { animation: none !important; }
+  .bubble, .wind-line, .cloud-drift, .turbine-spin, .cloud-slide { animation: none !important; }
   .card-in { opacity: 1; }
   .tween { transition: none !important; }
 }
