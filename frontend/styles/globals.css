@@ -2,18 +2,77 @@
 @tailwind components;
 @tailwind utilities;
 
-html, body, #__next { height: 100%; }
-/* Body background is transparent so per-page sky gradients shine through */
-body { background: #0ea5e9; color: #0f172a; }
-
-/* ── Lumi the Firefly global keyframes ───────────────────────────────── */
-@keyframes lumipulse {
-  0%, 100% { transform: scale(1);   opacity: 0.18; }
-  50%       { transform: scale(1.4); opacity: 0.08; }
+html, body, #__next { min-height: 100%; }
+html { color-scheme: dark; }
+input, textarea, select { color-scheme: light; background-color: #fff; color: #0c2247; }
+input::placeholder, textarea::placeholder { color: #7b8aa6; }
+body {
+  color: #0c2247;
+  background: #0a2150;
+  background-image:
+    radial-gradient(1200px 600px at 15% -10%, rgba(31, 111, 235, 0.35), transparent 60%),
+    linear-gradient(180deg, #0d2b63 0%, #0a2150 45%, #07183a 100%);
+  background-attachment: fixed;
+  font-family: 'Nunito Variable', Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-@keyframes lumispark {
-  0%, 100% { opacity: 0.7; transform: translateY(0); }
-  50%       { opacity: 0.1; transform: translateY(-8px); }
+
+/* ── Lumi the firefly ────────────────────────────────────────────────── */
+/* Idle motion is gentle and slow. Glow color and face come from real data. */
+@keyframes lumi-float   { 0%,100% { transform: translateY(0); }   50% { transform: translateY(-5px); } }
+@keyframes lumi-breathe { 0%,100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
+@keyframes lumi-wing-l  { 0%,100% { transform: rotate(0deg); }    50% { transform: rotate(-7deg); } }
+@keyframes lumi-wing-r  { 0%,100% { transform: rotate(0deg); }    50% { transform: rotate(7deg); } }
+@keyframes lumi-blink   { 0%,92%,100% { transform: scaleY(1); }   95% { transform: scaleY(0.08); } }
+@keyframes lumi-spark   { 0%,100% { opacity: 0; transform: translateY(0) scale(.6); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px) scale(1); } }
+
+.lumi-float   { animation: lumi-float 5.5s ease-in-out infinite; }
+.lumi-glow    { transform-box: fill-box; transform-origin: center; animation: lumi-breathe 3.2s ease-in-out infinite; }
+.lumi-wing-l  { transform-box: fill-box; transform-origin: 100% 60%; animation: lumi-wing-l 1.6s ease-in-out infinite; }
+.lumi-wing-r  { transform-box: fill-box; transform-origin: 0% 60%;   animation: lumi-wing-r 1.6s ease-in-out infinite; }
+.lumi-eye     { transform-box: fill-box; transform-origin: center; animation: lumi-blink 6s infinite; }
+.lumi-spark   { transform-box: fill-box; transform-origin: center; animation: lumi-spark 3.4s ease-out infinite; }
+.lumi-offline .lumi-float, .lumi-offline.lumi-float { animation-duration: 9s; }
+.lumi-offline .lumi-wing-l, .lumi-offline .lumi-wing-r { animation: none; }
+.lumi-offline .lumi-glow { animation-duration: 6s; }
+
+/* ── Live indicator ──────────────────────────────────────────────────── */
+/* The ring expands only when a reading has genuinely just arrived. */
+@keyframes ping-once { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(3.2); opacity: 0; } }
+.live-ping { animation: ping-once 1.1s ease-out 1; }
+@keyframes dot-breathe { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+.live-dot { animation: dot-breathe 2.4s ease-in-out infinite; }
+
+/* ── Cards ───────────────────────────────────────────────────────────── */
+@keyframes card-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.card-in { opacity: 0; animation: card-in .5s cubic-bezier(.2,.7,.2,1) forwards; }
+/* Light ring when a card's underlying reading just changed */
+@keyframes fresh-ring { 0% { box-shadow: 0 0 0 0 rgba(31,111,235,.55); } 100% { box-shadow: 0 0 0 14px rgba(31,111,235,0); } }
+.card-fresh { animation: fresh-ring 1.1s ease-out 1; }
+
+/* ── Data-encoded icon motion ────────────────────────────────────────── */
+@keyframes rain-fall { 0% { transform: translateY(-4px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
+.rain-drop { animation: rain-fall 1.1s linear infinite; }
+@keyframes particle-drift { 0%,100% { transform: translate(0,0); } 25% { transform: translate(2px,-3px); } 50% { transform: translate(-2px,-1px); } 75% { transform: translate(1px,3px); } }
+.particle { animation: particle-drift 4s ease-in-out infinite; }
+@keyframes smoke-rise { 0% { transform: translate(0,0) scale(.6); opacity: 0; } 25% { opacity: .9; } 100% { transform: translate(6px,-16px) scale(1.15); opacity: 0; } }
+.smoke { transform-box: fill-box; transform-origin: center; animation: smoke-rise 3.2s ease-out infinite; }
+@keyframes bubble-rise { 0% { transform: translateY(0); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-14px); opacity: 0; } }
+.bubble { animation: bubble-rise 2.6s ease-in infinite; }
+@keyframes wind-slide { 0% { stroke-dashoffset: 40; } 100% { stroke-dashoffset: 0; } }
+.wind-line { stroke-dasharray: 40; animation: wind-slide 2.4s linear infinite; }
+@keyframes cloud-drift { 0%,100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+.cloud-drift { animation: cloud-drift 6s ease-in-out infinite; }
+
+/* Smooth value-driven changes (needle, liquid levels, mercury) */
+.tween { transition: all .9s cubic-bezier(.3,.7,.2,1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lumi-float, .lumi-glow, .lumi-wing-l, .lumi-wing-r, .lumi-eye, .lumi-spark,
+  .live-ping, .live-dot, .card-in, .card-fresh, .rain-drop, .particle, .smoke,
+  .bubble, .wind-line, .cloud-drift { animation: none !important; }
+  .card-in { opacity: 1; }
+  .tween { transition: none !important; }
 }
 
 /* ── AI assistant message markdown rendering ─────────────────────────── */

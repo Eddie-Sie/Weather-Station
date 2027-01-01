@@ -69,6 +69,77 @@ router.get('/:id/latest', requireUser, async (req, res, next) => {
   } catch (e) { next(e); }
 });
 
+// Compact 24-hour summary for the home screen: readings averaged into 15-minute
+// buckets (so the app never has to download thousands of raw rows). Used for the
+// sparklines, the 3-hour pressure tendency and the 24-hour PM2.5 average.
+// Averages only include readings whose sensor reported status "ok"; VOC/NOx
+// values of 0 are excluded because the SGP41 reports 0 while it is warming up.
+router.get('/:id/summary', requireUser, async (req, res, next) => {
+  try {
+    const filter = req.user.role === 'admin' ? { _id: req.params.id } : { _id: req.params.id, owner: req.user._id };
+    const device = await Device.findOne(filter);
+    if (!device) return res.status(404).json({ error: 'not_found' });
+
+    const BUCKET_MS = 15 * 60 * 1000;
+    const since = new Date(Date.now() - 24 * 60 * 60 * 1000);
+    const okValue = (key, { positiveOnly = false } = {}) => ({
+      $cond: [
+        positiveOnly
+          ? { $and: [{ $eq: [`$sensors.${key}.status`, 'ok'] }, { $gt: [`$sensors.${key}.value`, 0] }] }
+          : { $eq: [`$sensors.${key}.status`, 'ok'] },
+        `$sensors.${key}.value`,
+        null,
+      ],
+    });
+
+    const rows = await Reading.aggregate([
+      { $match: { device: device._id, ts: { $gte: since } } },
+      { $group: {
+          _id: { $subtract: [{ $toLong: '$ts' }, { $mod: [{ $toLong: '$ts' }, BUCKET_MS] }] },
+          n:           { $sum: 1 },
+          temperature: { $avg: okValue('temperature') },
+          humidity:    { $avg: okValue('humidity') },
+          pressure:    { $avg: okValue('pressure') },
+          voc:         { $avg: okValue('voc', { positiveOnly: true }) },
+          nox:         { $avg: okValue('nox',  { positiveOnly: true }) },
+          pm25:        { $avg: okValue('pm25') },
+          pm25n:       { $sum: { $cond: [{ $eq: ['$sensors.pm25.status', 'ok'] }, 1, 0] } },
+      } },
+      { $sort: { _id: 1 } },
+    ]);
+
+    const buckets = rows.map(r => ({
+      t: r._id, n: r.n,
+      temperature: r.temperature, humidity: r.humidity, pressure: r.pressure,
+      voc: r.voc, nox: r.nox, pm25: r.pm25,
+    }));
+
+    // 24-hour PM2.5 average weighted by reading count, plus how many distinct
+    // hours of the last 24 actually have PM2.5 data (so the UI can say
+    // "collecting today's average" instead of showing a misleading number).
+    let pmSum = 0, pmCount = 0;
+    const pmHours = new Set();
+    for (const r of rows) {
+      if (r.pm25 != null && r.pm25n > 0) {
+        pmSum += r.pm25 * r.pm25n;
+        pmCount += r.pm25n;
+        pmHours.add(Math.floor(r._id / (60 * 60 * 1000)));
+      }
+    }
+
+    res.json({
+      generatedAt: new Date().toISOString(),
+      bucketMs: BUCKET_MS,
+      buckets,
+      pm25: {
+        avg24h: pmCount > 0 ? pmSum / pmCount : null,
+        hoursCovered: pmHours.size,
+        readings: pmCount,
+      },
+    });
+  } catch (e) { next(e); }
+});
+
 // Paginated history — default: last 500 readings newest first
 router.get('/:id/history', requireUser, async (req, res, next) => {
   try {

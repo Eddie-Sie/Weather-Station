@@ -37,10 +37,10 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen p-6 max-w-5xl mx-auto">
       <header className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-blue-900">My Weather Devices</h1>
+        <h1 className="text-2xl font-black text-white">My Weather Devices</h1>
         <div className="flex gap-3 items-center">
-          {me?.role === 'admin' && <Link href="/admin" className="text-blue-900 underline text-sm">Admin view</Link>}
-          <span className="text-sm text-slate-600">{me?.email}</span>
+          {me?.role === 'admin' && <Link href="/admin" className="text-white/90 underline text-sm font-bold">Admin view</Link>}
+          <span className="text-sm text-white/70">{me?.email}</span>
           <button onClick={logout} className="text-sm bg-slate-200 px-3 py-1 rounded">Sign out</button>
         </div>
       </header>
@@ -61,10 +61,10 @@ export default function Dashboard() {
         )}
       </section>
 
-      {err && <p className="text-red-600 mb-4">{err}</p>}
+      {err && <p className="text-red-300 font-bold mb-4">{err}</p>}
 
       <section className="grid md:grid-cols-2 gap-4">
-        {devices.length === 0 && <p className="text-slate-600">No devices yet. Add one above.</p>}
+        {devices.length === 0 && <p className="text-white/80 font-semibold">No devices yet. Add one above.</p>}
         {devices.map(d => (
           <Link key={d._id} href={`/device/${d._id}`} className="bg-white rounded-xl shadow p-4 hover:shadow-md transition">
             <div className="flex justify-between">
