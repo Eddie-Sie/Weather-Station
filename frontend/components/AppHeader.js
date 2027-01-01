@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import BrandLogo from './BrandLogo';
 import { useState } from 'react';
 import { useFlashOnChange } from '../lib/hooks';
 import { agoText } from '../lib/sensors';
@@ -55,11 +56,9 @@ export default function AppHeader({ tab, setTab, locationName, fresh, pingKey, o
     <header className="sticky top-0 z-30 border-b border-white/15 bg-navy-800/85 backdrop-blur-md" style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
       {/* Desktop */}
       <div className="mx-auto hidden max-w-[1320px] items-center gap-3 px-4 py-3 md:flex lg:gap-5 lg:px-6">
-        <button onClick={() => setTab('home')} className="flex shrink-0 items-center gap-2 text-left whitespace-nowrap lg:gap-2.5" aria-label="ClimateSignal AI home">
-          <LeafLogo size={44} />
-          <span className="text-[26px] font-black leading-none tracking-tight text-white lg:text-[34px]">
-            ClimateSignal <span className="text-leaf">AI</span>
-          </span>
+        <button onClick={() => setTab('home')} className="flex shrink-0 items-center gap-3 text-left" aria-label="ClimateSignal home">
+          <BrandLogo imgClass="h-12 lg:h-14" />
+          <span className="hidden text-sm font-bold leading-tight text-white/85 xl:block">Youth<br />Environmental<br />Sensing</span>
         </button>
         <span className="mx-1 hidden h-9 w-px bg-white/30 lg:block" />
         <Link href="/dashboard" className="flex min-w-0 items-center gap-2 text-2xl font-black text-white hover:opacity-90" title={`${locationName || 'Your station'} · switch station`}>
@@ -90,11 +89,9 @@ export default function AppHeader({ tab, setTab, locationName, fresh, pingKey, o
       {/* Phone */}
       <div className="md:hidden">
         <div className="relative flex items-center justify-center px-4 pb-1 pt-2.5">
-          <button onClick={() => setTab('home')} className="flex flex-col items-center" aria-label="ClimateSignal AI home">
-            <span className="flex items-center gap-1.5 text-[26px] font-black leading-none tracking-tight text-white">
-              <LeafLogo size={30} />ClimateSignal <span className="text-leaf">AI</span>
-            </span>
-            <span className="mt-0.5 text-[13px] font-bold text-white/85">Youth Environmental Sensing</span>
+          <button onClick={() => setTab('home')} className="flex flex-col items-center" aria-label="ClimateSignal home">
+            <BrandLogo imgClass="h-11" />
+            <span className="mt-1 text-[13px] font-bold text-white/85">Youth Environmental Sensing</span>
           </button>
           <button
             className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-lg text-white"

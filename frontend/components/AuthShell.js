@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Lumi from './Lumi';
-import { LeafLogo } from './AppHeader';
+import BrandLogo from './BrandLogo';
 
 // Decorative scene only. Nothing here reflects sensor data.
 function Scene() {
@@ -73,17 +73,14 @@ export default function AuthShell({ bubble, children }) {
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-white/15 bg-navy-800/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1320px] items-center gap-3 px-4 py-3 md:px-6">
-          <LeafLogo size={40} />
-          <div className="leading-tight">
-            <div className="text-[24px] font-black tracking-tight text-white md:text-[30px]">ClimateSignal <span className="text-leaf">AI</span></div>
-            <div className="text-[12px] font-bold text-white/80 md:text-sm">Youth Environmental Sensing</div>
-          </div>
+          <BrandLogo imgClass="h-11 md:h-14" />
+          <div className="text-[12px] font-bold leading-tight text-white/85 md:text-sm">Youth<br />Environmental<br />Sensing</div>
         </div>
       </header>
 
       <main className="relative flex-1 overflow-hidden">
         <Scene />
-        <div className="relative mx-auto grid min-h-[calc(100vh-72px)] max-w-[1320px] items-center gap-4 px-4 py-6 md:grid-cols-[1fr_minmax(380px,470px)] md:gap-10 md:px-6 md:py-10">
+        <div className="relative mx-auto grid min-h-[calc(100vh-80px)] max-w-[1320px] items-center gap-4 px-4 py-6 md:grid-cols-[1fr_minmax(380px,470px)] md:gap-10 md:px-6 md:py-10">
           <div className="flex items-end justify-center gap-2 md:justify-start md:self-center md:gap-6 md:pl-6">
             <Lumi mood="good" size={200} className="h-[120px] w-[120px] shrink-0 md:h-[230px] md:w-[230px]" />
             <div className="card-in relative mb-6 max-w-[230px] rounded-[26px] bg-white px-4 py-3 shadow-card md:mb-28 md:max-w-[270px] md:px-5 md:py-4" style={{ animationDelay: '120ms' }}>
