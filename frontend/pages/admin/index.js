@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { api } from '../../lib/api';
+
+// Leaflet needs the browser, so it is never rendered on the server.
+const StationsMap = dynamic(() => import('../../components/StationsMap'), { ssr: false });
 
 export default function Admin() {
   const [devices, setDevices] = useState([]);
@@ -33,14 +37,16 @@ export default function Admin() {
   return (
     <div className="min-h-screen p-6 max-w-6xl mx-auto">
       <header className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-blue-900">Admin: All Devices</h1>
-        <Link href="/dashboard" className="text-sm text-blue-900 underline">My devices</Link>
+        <h1 className="text-2xl font-black text-white">Admin: All Devices</h1>
+        <Link href="/dashboard" className="text-sm text-white/90 underline font-bold">My devices</Link>
       </header>
+
+      <StationsMap devices={devices} />
 
       <input className="border rounded w-full p-2 mb-4" placeholder="Filter by device ID, location, or owner email"
              value={filter} onChange={e => setFilter(e.target.value)} />
 
-      {err && <p className="text-red-600">{err}</p>}
+      {err && <p className="text-red-300 font-bold">{err}</p>}
 
       <div className="bg-white rounded-xl shadow overflow-auto">
         <table className="w-full text-sm">
