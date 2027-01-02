@@ -134,10 +134,10 @@ export default function Dashboard() {
 
         {empty && (
           <section className="card-in mb-4 flex flex-col items-center gap-4 rounded-[22px] bg-[#eaf3ff] p-5 text-center shadow-card md:flex-row md:p-6 md:text-left" style={{ animationDelay: '120ms' }}>
-            <CoreMascot className="h-[160px] w-[173px] shrink-0 md:h-[185px] md:w-[200px]" />
+            <CoreMascot className="h-[150px] w-[188px] shrink-0 md:h-[198px] md:w-[215px]" />
             <div>
               <h2 className="text-[26px] font-black leading-tight text-ink md:text-[30px]">No sensors connected yet.</h2>
-              <p className="mt-1 text-base font-semibold text-ink-soft md:text-lg">Add your first CORE weather station above to start collecting air &amp; weather data!</p>
+              <p className="mt-1 text-base font-semibold text-ink-soft md:text-lg"><span className="md:hidden">Add your first station above to start collecting air &amp; weather data.</span><span className="hidden md:inline">Add your first CORE weather station above to start collecting air &amp; weather data!</span></p>
               <p className="mt-3 inline-block rounded-xl border-2 border-dashed border-slate-300 bg-white/70 px-3 py-2 text-sm font-bold text-ink-soft"><span aria-hidden>💡 </span>Tip: Ask an adult or teacher if you need help setting up your sensor!</p>
             </div>
           </section>
