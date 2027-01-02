@@ -79,6 +79,10 @@ body {
 @keyframes doodle-drift { 0%,100% { transform: translateX(-6px); } 50% { transform: translateX(6px); } }
 .doodle-drift { animation: doodle-drift 14s ease-in-out infinite; }
 
+/* CORE mascot: a small idle wave (decorative) */
+@keyframes mascot-wave { 0%,60%,100% { transform: rotate(0deg); } 70% { transform: rotate(-9deg); } 80% { transform: rotate(5deg); } 90% { transform: rotate(-7deg); } }
+.mascot-wave { animation: mascot-wave 4.5s ease-in-out infinite; }
+
 /* Smooth value-driven changes (needle, liquid levels, mercury) */
 .tween { transition: all .9s cubic-bezier(.3,.7,.2,1); }
 
@@ -86,7 +90,7 @@ body {
   .lumi-float, .lumi-glow, .lumi-wing-l, .lumi-wing-r, .lumi-eye, .lumi-spark,
   .live-ping, .live-dot, .card-in, .card-fresh, .rain-drop, .particle, .smoke,
   .bubble, .wind-line, .cloud-drift, .turbine-spin, .cloud-slide,
-  .doodle-twinkle, .doodle-sway, .doodle-drift { animation: none !important; }
+  .doodle-twinkle, .doodle-sway, .doodle-drift, .mascot-wave { animation: none !important; }
   .card-in { opacity: 1; }
   .tween { transition: none !important; }
 }
