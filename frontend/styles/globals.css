@@ -70,13 +70,23 @@ body {
 @keyframes cloud-slide { 0%,100% { transform: translateX(-10px); } 50% { transform: translateX(10px); } }
 .cloud-slide { animation: cloud-slide 16s ease-in-out infinite; }
 
+/* Page-margin doodles (decorative only) */
+.doodle { position: absolute; display: block; }
+@keyframes doodle-twinkle { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.72); opacity: .55; } }
+.doodle-twinkle { animation: doodle-twinkle 4.5s ease-in-out infinite; }
+@keyframes doodle-sway { 0%,100% { transform: rotate(var(--rot,0deg)); } 50% { transform: rotate(calc(var(--rot,0deg) + 7deg)) translateY(-4px); } }
+.doodle-sway { animation: doodle-sway 7s ease-in-out infinite; }
+@keyframes doodle-drift { 0%,100% { transform: translateX(-6px); } 50% { transform: translateX(6px); } }
+.doodle-drift { animation: doodle-drift 14s ease-in-out infinite; }
+
 /* Smooth value-driven changes (needle, liquid levels, mercury) */
 .tween { transition: all .9s cubic-bezier(.3,.7,.2,1); }
 
 @media (prefers-reduced-motion: reduce) {
   .lumi-float, .lumi-glow, .lumi-wing-l, .lumi-wing-r, .lumi-eye, .lumi-spark,
   .live-ping, .live-dot, .card-in, .card-fresh, .rain-drop, .particle, .smoke,
-  .bubble, .wind-line, .cloud-drift, .turbine-spin, .cloud-slide { animation: none !important; }
+  .bubble, .wind-line, .cloud-drift, .turbine-spin, .cloud-slide,
+  .doodle-twinkle, .doodle-sway, .doodle-drift { animation: none !important; }
   .card-in { opacity: 1; }
   .tween { transition: none !important; }
 }

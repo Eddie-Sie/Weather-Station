@@ -7,6 +7,7 @@ import { freshness, agoText } from '../lib/sensors';
 import { useNow } from '../lib/hooks';
 import Lumi from '../components/Lumi';
 import TopBar from '../components/TopBar';
+import BackdropDoodles from '../components/BackdropDoodles';
 import { inputClass, friendlyError } from '../components/AuthShell';
 
 function PinIcon() {
@@ -112,11 +113,12 @@ export default function Dashboard() {
   const bubble = empty ? "Let's connect your station!" : devices ? 'Pick a station below.' : 'Getting your stations…';
 
   return (
-    <div className="min-h-screen">
+    <div className="relative min-h-screen">
       <Head><title>My stations · ClimateSignal</title></Head>
-      <TopBar me={me} onSignOut={logout} />
+      <BackdropDoodles />
+      <div className="relative z-10"><TopBar me={me} onSignOut={logout} /></div>
 
-      <main className="mx-auto w-full max-w-[1000px] px-4 pb-16 pt-6 md:px-6 md:pt-8">
+      <main className="relative z-10 mx-auto w-full max-w-[1000px] px-4 pb-16 pt-6 md:px-6 md:pt-8">
         <div className="mb-5 flex items-center gap-3 md:gap-5">
           <Lumi mood="good" size={150} className="h-[96px] w-[96px] shrink-0 md:h-[150px] md:w-[150px]" />
           <div className="card-in relative rounded-[22px] bg-white px-4 py-2.5 shadow-card md:hidden" style={{ animationDelay: '100ms' }}>
