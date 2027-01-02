@@ -5,7 +5,7 @@ import { useRouter } from 'next/router';
 import { api, setToken } from '../lib/api';
 import { freshness, agoText } from '../lib/sensors';
 import { useNow } from '../lib/hooks';
-import Lumi from '../components/Lumi';
+import PageHero from '../components/PageHero';
 import TopBar from '../components/TopBar';
 import BackdropDoodles from '../components/BackdropDoodles';
 import { inputClass, friendlyError } from '../components/AuthShell';
@@ -119,23 +119,7 @@ export default function Dashboard() {
       <div className="relative z-10"><TopBar me={me} onSignOut={logout} /></div>
 
       <main className="relative z-10 mx-auto w-full max-w-[1000px] px-4 pb-16 pt-6 md:px-6 md:pt-8">
-        <div className="mb-5 flex items-center gap-3 md:gap-5">
-          <Lumi mood="good" size={150} className="h-[96px] w-[96px] shrink-0 md:h-[150px] md:w-[150px]" />
-          <div className="card-in relative rounded-[22px] bg-white px-4 py-2.5 shadow-card md:hidden" style={{ animationDelay: '100ms' }}>
-            <span aria-hidden className="absolute -left-1.5 bottom-4 h-3 w-3 rotate-45 bg-white" />
-            <p className="relative text-[15px] font-black leading-snug text-ink">Hi! I'm Lumi!<br /><span className="font-bold">{bubble}</span></p>
-          </div>
-          <div className="card-in relative hidden rounded-[24px] bg-white px-5 py-3 shadow-card md:block" style={{ animationDelay: '100ms' }}>
-            <span aria-hidden className="absolute -left-2 bottom-5 h-4 w-4 rotate-45 bg-white" />
-            <p className="relative text-[20px] font-black leading-snug text-ink">Hi! I'm Lumi!<br /><span className="text-[17px] font-bold">{bubble}</span></p>
-          </div>
-          <div className="hidden min-w-0 md:block">
-            <h1 className="text-[38px] font-black leading-tight text-white">My Weather Devices</h1>
-            <p className="text-lg font-semibold text-white/80">Manage and connect your environmental sensing stations</p>
-          </div>
-        </div>
-        <h1 className="mb-1 text-[30px] font-black leading-tight text-white md:hidden">My Weather Devices</h1>
-        <p className="mb-5 text-base font-semibold text-white/80 md:hidden">Manage and connect your environmental sensing stations</p>
+        <PageHero bubble={bubble} title="My Weather Devices" subtitle="Manage and connect your environmental sensing stations" />
 
         <section className="card-in mb-4 rounded-[22px] bg-white p-5 shadow-card md:p-6" style={{ animationDelay: '60ms' }}>
           <h2 className="mb-3 text-xl font-black text-ink">Add a new device</h2>
